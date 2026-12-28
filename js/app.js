@@ -1,9 +1,10 @@
-import { CHARACTERS } from './curriculum.js';
+import { CHARACTERS, WORLDS } from './curriculum.js';
 import { audioEngine } from './audio.js';
 import { applyUnlockedCharacters, getDojoMasterySummary } from './dojoSrs.js';
 import {
   createDefaultPlayerProgress,
   finalizeQuestProgress,
+  isLevelUnlocked,
 } from './questEngine.js';
 import {
   clearCachedProgress,
@@ -11,9 +12,22 @@ import {
   saveCachedProgress,
 } from './saveSystem.js';
 import { mountDojoScreen } from './uiDojo.js';
+import { mountJapanOverworld } from './uiJapanOverworld.js';
+import { mountMainMenu } from './uiMainMenu.js';
 import { mountQuestScreen } from './uiQuest.js';
 import { mountSaveModal } from './uiSaveModal.js';
-import { mountWorldMapScreen } from './uiWorldMap.js';
+import { mountZoneMap } from './uiZoneMap.js';
+
+function getLatestUnlockedZoneIndex(completedLevelIds) {
+  const completedSet = new Set(completedLevelIds || []);
+  for (let i = 0; i < WORLDS.length; i += 1) {
+    const hasOpenIncomplete = WORLDS[i].levels.some(
+      (l) => isLevelUnlocked(l, completedLevelIds) && !completedSet.has(l.id),
+    );
+    if (hasOpenIncomplete) return i;
+  }
+  return 0;
+}
 
 function bootKickana() {
   const rootEl = document.getElementById('root');
@@ -27,7 +41,11 @@ function bootKickana() {
   let progress = loadCachedProgress();
   audioEngine.setMuted(Boolean(progress.audioMuted));
 
-  let activeView = 'map'; // 'map' | 'quest' | 'dojo'
+  // Navigation flow:
+  // 'menu' -> 'japan' (Stylized Japan Overworld) -> 'zone' (DKC2 Vertical Stage Map) -> 'quest'
+  // 'menu' -> 'dojo' (Training Dojo)
+  let activeView = 'menu';
+  let activeZoneIndex = getLatestUnlockedZoneIndex(progress.completedLevelIds);
   let activeLevel = null;
   let notice = null;
   let noticeTimer = 0;
@@ -39,7 +57,7 @@ function bootKickana() {
     window.clearTimeout(noticeTimer);
     noticeTimer = window.setTimeout(() => {
       notice = null;
-      if (activeView === 'map') renderView();
+      if (activeView === 'menu') renderView();
     }, 3200);
   }
 
@@ -64,12 +82,15 @@ function bootKickana() {
       progress,
       onImportProgress(imported, summary) {
         commitProgress(imported);
+        activeZoneIndex = getLatestUnlockedZoneIndex(imported.completedLevelIds);
         showNotice(summary);
         renderView();
       },
       onResetProgress() {
         clearCachedProgress();
-        commitProgress(createDefaultPlayerProgress());
+        const fresh = createDefaultPlayerProgress();
+        commitProgress(fresh);
+        activeZoneIndex = 0;
         showNotice('Progress reset to a brand-new journey!');
         renderView();
       },
@@ -96,21 +117,54 @@ function bootKickana() {
           const finalized = finalizeQuestProgress(finalState, progress);
           commitProgress(finalized.progress);
           activeLevel = null;
-          activeView = 'map';
-          showNotice(
-            finalState.phase === 'stage_clear'
-              ? `Saved! Stage cleared (+${finalized.progress.totalXp - progress.totalXp >= 0 ? finalized.runRecord.score : finalized.runRecord.score} pts)`
-              : 'Progress cached! Base hearts restored to 3.',
-          );
+          activeView = 'zone';
           renderView();
         },
         onRetreatToMap() {
           activeLevel = null;
-          activeView = 'map';
+          activeView = 'zone';
           renderView();
         },
         onToggleMute() {
           commitProgress({ ...progress, audioMuted: !progress.audioMuted });
+        },
+      });
+      return;
+    }
+
+    if (activeView === 'zone') {
+      unmountCurrent = mountZoneMap(shell, {
+        worldIndex: activeZoneIndex,
+        progress,
+        onStartLevel(level) {
+          activeLevel = level;
+          activeView = 'quest';
+          renderView();
+        },
+        onBackToJapan() {
+          activeView = 'japan';
+          renderView();
+        },
+        onChangeTimer(seconds) {
+          commitProgress({ ...progress, standardTimerSec: seconds });
+          renderView();
+        },
+      });
+      return;
+    }
+
+    if (activeView === 'japan') {
+      unmountCurrent = mountJapanOverworld(shell, {
+        progress,
+        initialZoneIndex: activeZoneIndex,
+        onSelectZone(zoneIdx) {
+          activeZoneIndex = zoneIdx;
+          activeView = 'zone';
+          renderView();
+        },
+        onBackToMenu() {
+          activeView = 'menu';
+          renderView();
         },
       });
       return;
@@ -137,7 +191,7 @@ function bootKickana() {
           });
         },
         onBackToMap() {
-          activeView = 'map';
+          activeView = 'menu';
           renderView();
         },
         onToggleMute() {
@@ -147,7 +201,8 @@ function bootKickana() {
       return;
     }
 
-    unmountCurrent = mountWorldMapScreen(shell, {
+    // Default: Simplified Main Menu
+    unmountCurrent = mountMainMenu(shell, {
       progress,
       dueReviewCount: getDueReviewCount(),
       notice,
@@ -155,23 +210,18 @@ function bootKickana() {
         commitProgress({ ...progress, selectedSkin: skin });
         renderView();
       },
-      onStartLevel(level) {
-        activeLevel = level;
-        activeView = 'quest';
+      onOpenQuest() {
+        activeZoneIndex = getLatestUnlockedZoneIndex(progress.completedLevelIds);
+        activeView = 'japan';
         renderView();
       },
-      onOpenDojo() {
+      onOpenTrain() {
         activeView = 'dojo';
         renderView();
       },
       onOpenSaveModal: openSaveModal,
       onToggleMute() {
         commitProgress({ ...progress, audioMuted: !progress.audioMuted });
-        renderView();
-      },
-      onChangeTimer(seconds) {
-        commitProgress({ ...progress, standardTimerSec: seconds });
-        showNotice(`Standard combat timer set to ${seconds}s`);
         renderView();
       },
     });

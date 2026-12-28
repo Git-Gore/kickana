@@ -45,7 +45,9 @@ kickana/
 │   ├── dojoSrs.js           # Leitner SRS scheduler & confusion-pair distractors
 │   ├── questEngine.js       # Pure Quest Mode state machine
 │   ├── saveSystem.js        # localStorage cache + KICKANA1 .txt export/import
-│   ├── uiWorldMap.js        # World Map & Samurai/Ninja skin toggle UI
+│   ├── uiMainMenu.js        # Simplified Main Menu with hero showcase & skin toggle
+│   ├── uiJapanOverworld.js  # Stylized 16-bit Japan Overworld (Zone Select)
+│   ├── uiZoneMap.js         # DKC2-inspired vertical Zone Overworld (Stage Select)
 │   ├── uiQuest.js           # Quest combat HUD & thumb choice buttons
 │   ├── uiDojo.js            # Training Dojo hub & Scroll Archive
 │   └── uiSaveModal.js       # Save & Load .txt modal

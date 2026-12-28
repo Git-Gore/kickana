@@ -72,11 +72,11 @@ export function mountQuestScreen(container, props) {
   audioEngine.startBgm(level.stageBossId ? 'boss' : 'quest');
 
   const root = document.createElement('div');
-  root.className = 'screen-shell quest-shell';
+  root.className = 'screen-shell quest-shell screen-fade-in';
   root.innerHTML = `
     <header class="quest-hud-top pixel-panel">
       <div class="quest-hud-row">
-        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="retreat">◀ MAP</button>
+        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="retreat">◀ ZONE</button>
         <div class="quest-hud-title">
           <span class="quest-level-code">W${level.worldIndex}-${level.levelNumber}</span>
           <span class="quest-level-name">${esc(level.name)}</span>

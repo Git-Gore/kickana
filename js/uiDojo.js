@@ -63,7 +63,7 @@ export function mountDojoScreen(container, props) {
   audioEngine.startBgm('dojo');
 
   const root = document.createElement('div');
-  root.className = 'kickana-screen dojo-screen';
+  root.className = 'kickana-screen dojo-screen screen-fade-in';
   container.appendChild(root);
 
   function flashHeroPose(pose) {
@@ -515,7 +515,7 @@ export function mountDojoScreen(container, props) {
 
     root.innerHTML = `
       <header class="dojo-topbar pixel-panel">
-        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="back">◀ MAP</button>
+        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="back">◀ MENU</button>
         <div class="dojo-title-wrap">
           <span class="font-pixel dojo-title">TRAINING DOJO</span>
           <span class="font-dot-jp dojo-jp">道場</span>
