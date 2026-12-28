@@ -1,0 +1,12 @@
+{
+  "name": "kickana",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kickana — 16-Bit Japanese Learning RPG (Pure Vanilla JavaScript + Built-In Cache & .txt Save System)",
+  "scripts": {
+    "start": "node server.js",
+    "pack": "bun run scripts/pack-standalone.mjs",
+    "test": "bun test"
+  }
+}
