@@ -129,7 +129,7 @@ canvas.pixel-canvas {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@media (min-width: 460px) {
+@media (min-width: 640px) {
   #root {
     padding: 14px 12px;
     align-items: center;
@@ -3265,4 +3265,512 @@ canvas.pixel-canvas {
 .pixel-btn--danger {
   background: #5b1824;
   color: #ffd6da;
+}
+
+/* ============================================================================
+   Calm Screen Fade-In, Simplified Main Menu, Japan Overworld & DKC2 Zone Map
+   ============================================================================ */
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.screen-fade-in {
+  animation: screenFadeIn 240ms ease-out;
+}
+
+/* Relax constant pulsing animations so screens stay calm and focused */
+.heart-icon--bonus,
+.standby-pulse,
+.map-node--selected {
+  animation: none;
+}
+
+/* ---------- 1. Simplified Main Menu (50% Hero Top / 50% 3-Button Bottom) ---------- */
+
+.main-menu-screen {
+  height: 100dvh;
+  max-height: 100%;
+  padding: 14px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.menu-top-half {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.menu-utility-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.menu-utility-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-title-block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-logo {
+  margin: 0;
+  font-size: 24px;
+  color: var(--gold-bright);
+  text-shadow: 3px 3px 0 var(--border-ink), 0 0 18px rgba(244, 185, 66, 0.25);
+  letter-spacing: 0.08em;
+}
+
+.menu-subtitle {
+  font-size: 12px;
+  color: var(--parchment-mid);
+  letter-spacing: 0.06em;
+}
+
+.menu-hero-stage {
+  width: 100%;
+  max-width: 296px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #140d1c;
+}
+
+.menu-hero-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 280 / 136;
+}
+
+.menu-hero-caption {
+  padding: 6px 10px;
+  background: var(--bg-panel-deep);
+  border-top: 2px solid var(--border-ink);
+  text-align: center;
+}
+
+.menu-hero-name {
+  font-size: 10px;
+  color: var(--parchment);
+}
+
+.menu-skin-toggle {
+  width: 100%;
+  max-width: 296px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.menu-skin-btn {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 10px 8px;
+  background: var(--bg-lacquer);
+  color: var(--text-muted);
+  border: 2px solid var(--border-ink);
+  box-shadow: 0 3px 0 var(--border-ink);
+}
+
+.menu-skin-btn--samurai {
+  background: var(--crimson);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--gold), 0 3px 0 var(--border-ink);
+}
+
+.menu-skin-btn--ninja {
+  background: var(--cyan-dark);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--cyan-bright), 0 3px 0 var(--border-ink);
+}
+
+.menu-bottom-half {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 4px;
+}
+
+.menu-main-btn {
+  width: 100%;
+  min-height: 62px;
+  font-size: 13px;
+  padding: 14px 18px;
+  gap: 12px;
+}
+
+.menu-btn-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.menu-btn-text {
+  letter-spacing: 0.06em;
+}
+
+/* ---------- 2. Stylized Japan Overworld (Zone Select) ---------- */
+
+.overworld-screen {
+  height: 100dvh;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0d1a2c;
+}
+
+.overworld-map-area {
+  position: relative;
+  flex: 1 1 88%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overworld-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overworld-plaque {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  padding: 8px 10px;
+  background: rgba(20, 13, 28, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.overworld-plaque-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.overworld-kicker {
+  font-size: 8px;
+  color: var(--gold-bright);
+}
+
+.overworld-clear-count {
+  font-size: 8px;
+  color: var(--jade-bright);
+}
+
+.overworld-plaque-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.overworld-name {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--parchment);
+}
+
+.overworld-jp {
+  font-size: 12px;
+  color: var(--parchment-mid);
+}
+
+.overworld-plaque-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.japan-zone-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 58px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+  z-index: 4;
+}
+
+.zone-hotspot-tag {
+  font-size: 8px;
+  padding: 3px 6px;
+  background: rgba(16, 10, 24, 0.88);
+  color: var(--parchment);
+  border: 1.5px solid var(--border-ink);
+  transform: translateY(16px);
+}
+
+.japan-zone-hotspot.is-active .zone-hotspot-tag {
+  background: var(--gold);
+  color: var(--parchment-ink);
+  border-color: var(--border-ink);
+}
+
+.japan-zone-hotspot.is-locked .zone-hotspot-tag {
+  color: var(--text-dim);
+}
+
+.overworld-footer {
+  flex: 0 0 12%;
+  min-height: 60px;
+  max-height: 82px;
+  padding: 8px 10px;
+  background: var(--bg-obsidian);
+  border-top: 3px solid var(--border-ink);
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.overworld-footer-btn {
+  font-size: 10px;
+  padding: 10px 8px;
+  height: 100%;
+}
+
+/* ---------- 3. DKC2-Style Vertical Zone Overworld (90% Map / 10% Buttons) ---------- */
+
+.zone-overworld-screen {
+  height: 100dvh;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-obsidian);
+}
+
+.zone-viewport {
+  position: relative;
+  flex: 0 0 90%;
+  height: 90%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.zone-hud-strip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 6;
+  padding: 7px 10px;
+  background: rgba(20, 13, 28, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zone-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.zone-hud-kicker {
+  font-size: 7px;
+  color: var(--gold-bright);
+  margin-bottom: 2px;
+}
+
+.zone-hud-stage {
+  font-size: 14px;
+  color: var(--parchment);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zone-cleared-star {
+  color: var(--gold-bright);
+}
+
+.zone-hud-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zone-tier-chip {
+  font-size: 7px;
+  padding: 2px 5px;
+  background: var(--jade-dark);
+  color: #fff;
+  border: 1.5px solid var(--border-ink);
+}
+
+.zone-kana-preview {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--parchment-mid);
+  letter-spacing: 0.08em;
+}
+
+.zone-boss-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.zone-boss-tag--boss {
+  color: var(--crimson-light);
+}
+
+.zone-vertical-scroller {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.zone-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 680;
+}
+
+.zone-vertical-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.zone-stage-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 88px;
+  height: 68px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 4;
+}
+
+.zone-stage-pill {
+  font-size: 8px;
+  padding: 4px 7px;
+  background: rgba(16, 10, 24, 0.9);
+  color: var(--parchment);
+  border: 2px solid var(--border-ink);
+  transform: translateY(18px);
+  white-space: nowrap;
+}
+
+.zone-stage-hotspot.is-selected .zone-stage-pill {
+  background: var(--gold);
+  color: var(--parchment-ink);
+}
+
+.zone-stage-hotspot.is-locked .zone-stage-pill {
+  color: var(--text-dim);
+}
+
+.zone-bottom-bar {
+  flex: 0 0 10%;
+  height: 10%;
+  min-height: 54px;
+  padding: 7px 10px;
+  background: var(--bg-obsidian);
+  border-top: 3px solid var(--border-ink);
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.zone-bar-btn {
+  font-size: 10px;
+  padding: 8px 8px;
+  height: 100%;
+}
+
+/* ============================================================================
+   Crisp Large SVG Icon Buttons & Alignment Polish
+   ============================================================================ */
+
+.ui-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.pixel-btn--icon {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 6px;
+  color: var(--gold-bright);
+}
+
+.pixel-btn--sm {
+  min-height: 38px;
+  padding: 8px 10px;
+  font-size: 9px;
+}
+
+.replay-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  font-size: 10px;
+}
+
+.timer-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 9px;
+  font-size: 10px;
+}
+
+.save-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.zone-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }

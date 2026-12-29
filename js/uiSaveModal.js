@@ -1,5 +1,13 @@
 import { audioEngine } from './audio.js';
 import {
+  iconCopy,
+  iconDownload,
+  iconFolder,
+  iconSave,
+  iconTrash,
+  iconUpload,
+} from './icons.js';
+import {
   downloadSaveTextFile,
   exportSaveSequence,
   importSaveSequence,
@@ -20,8 +28,8 @@ export function mountSaveModal(container, { progress, onImportProgress, onResetP
   overlay.innerHTML = `
     <div class="save-modal-card pixel-panel pixel-panel--gold">
       <div class="save-modal-header">
-        <span class="font-pixel save-modal-title">💾 SAVE & LOAD</span>
-        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="close" aria-label="Close save menu">✕</button>
+        <span class="font-pixel save-modal-title">${iconSave(16)}<span>SAVE & LOAD</span></span>
+        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="close" aria-label="Close save menu">X</button>
       </div>
 
       <p class="save-modal-note">
@@ -32,25 +40,25 @@ export function mountSaveModal(container, { progress, onImportProgress, onResetP
         <div class="save-section-label font-pixel">EXPORT SAVE (.TXT)</div>
         <textarea class="save-code-box" readonly rows="3" aria-label="Your current save sequence"></textarea>
         <div class="save-btn-row">
-          <button type="button" class="pixel-btn pixel-btn--gold pixel-btn--sm" data-action="download">⬇ DOWNLOAD .TXT</button>
-          <button type="button" class="pixel-btn pixel-btn--cyan pixel-btn--sm" data-action="copy">📋 COPY CODE</button>
+          <button type="button" class="pixel-btn pixel-btn--gold pixel-btn--sm" data-action="download">${iconDownload(15)}<span>DOWNLOAD .TXT</span></button>
+          <button type="button" class="pixel-btn pixel-btn--cyan pixel-btn--sm" data-action="copy">${iconCopy(15)}<span>COPY CODE</span></button>
         </div>
       </div>
 
       <div class="save-section">
         <div class="save-section-label font-pixel">IMPORT SAVE (.TXT OR CODE)</div>
         <label class="pixel-btn pixel-btn--ghost pixel-btn--sm save-file-label">
-          📂 CHOOSE .TXT FILE
+          ${iconFolder(15)}<span>CHOOSE .TXT FILE</span>
           <input type="file" accept=".txt,text/plain" class="save-file-input" />
         </label>
         <textarea class="save-code-box save-import-box" rows="3" placeholder="Paste KICKANA1|... save sequence here"></textarea>
-        <button type="button" class="pixel-btn pixel-btn--primary pixel-btn--sm" data-action="import">⬆ RESTORE SAVE</button>
+        <button type="button" class="pixel-btn pixel-btn--primary pixel-btn--sm" data-action="import">${iconUpload(15)}<span>RESTORE SAVE</span></button>
       </div>
 
       <div class="save-status-msg" aria-live="polite"></div>
 
       <div class="save-footer-row">
-        <button type="button" class="pixel-btn pixel-btn--danger pixel-btn--sm" data-action="reset">🗑 RESET SAVE</button>
+        <button type="button" class="pixel-btn pixel-btn--danger pixel-btn--sm" data-action="reset">${iconTrash(15)}<span>RESET SAVE</span></button>
         <button type="button" class="pixel-btn pixel-btn--ghost pixel-btn--sm" data-action="close">DONE</button>
       </div>
     </div>

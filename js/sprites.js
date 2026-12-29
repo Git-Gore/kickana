@@ -829,12 +829,12 @@ function drawPixelTorii(ctx, centerX, groundY, scale, px, vermilion, darkTrim, h
 function drawStoneLantern(ctx, x, groundY, px, timeSec) {
   const rx = Math.round(x);
   const gy = Math.round(groundY);
-  const flicker = Math.sin(timeSec * 7 + rx * 0.1) > -0.4;
+  const flicker = Math.sin(timeSec * 1.6 + rx * 0.05) > -0.65;
   fillPx(ctx, rx - px * 3, gy - px * 2, px * 6, px * 2, "#4a4d5c");
   fillPx(ctx, rx - px, gy - px * 7, px * 2, px * 5, "#686d80");
   fillPx(ctx, rx - px * 2, gy - px * 10, px * 4, px * 3, "#575b6e");
-  fillPx(ctx, rx - px, gy - px * 9, px * 2, px * 2, flicker ? "#ffe07d" : "#ffad42");
-  fillPx(ctx, rx - px * 4, gy - px * 11, px * 8, px * 5, "rgba(255, 200, 92, 0.18)");
+  fillPx(ctx, rx - px, gy - px * 9, px * 2, px * 2, flicker ? "#ffe07d" : "#f5c258");
+  fillPx(ctx, rx - px * 4, gy - px * 11, px * 8, px * 5, "rgba(255, 200, 92, 0.16)");
   fillPx(ctx, rx - px * 3, gy - px * 11, px * 6, px, "#454857");
   fillPx(ctx, rx - px * 2, gy - px * 12, px * 4, px, "#686d80");
   fillPx(ctx, rx - px, gy - px * 13, px * 2, px, "#858ba1");
@@ -883,17 +883,19 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
     }
     fillPx(ctx, 0, groundY - px * 10, w, px * 10, "rgba(196, 232, 218, 0.22)");
     const midStep = px * 14;
-    const midOff = wrapMod(scrollX * 0.38, midStep);
+    const midScroll = scrollX * 0.38;
+    const midBaseIdx = Math.floor(midScroll / midStep);
+    const midOff = wrapMod(midScroll, midStep);
     for (let i = -1;i < Math.ceil(w / midStep) + 2; i++) {
       const bx = Math.round(i * midStep - midOff);
-      const seed = Math.abs(Math.floor((scrollX * 0.38 + bx) / midStep)) % 5;
+      const seed = wrapMod(midBaseIdx + i, 5);
       const stalkW = px * (seed % 2 === 0 ? 2 : 3);
       const topY = Math.round(groundY * 0.06 + seed * px * 3);
       fillPx(ctx, bx, topY, stalkW, groundY - topY, "#2b6b57");
       fillPx(ctx, bx, topY, px, groundY - topY, "#499974");
       for (let ny = topY + px * 8;ny < groundY - px * 4; ny += px * 9) {
         fillPx(ctx, bx - 1, ny, stalkW + 2, px, "#194238");
-        if ((ny / px + seed) % 2 === 0) {
+        if ((Math.floor(ny / px) + seed) % 2 === 0) {
           fillPx(ctx, bx + stalkW, ny - px, px * 4, px, "#58ab7e");
           fillPx(ctx, bx + stalkW + px, ny - px * 2, px * 3, px, "#7bc993");
         }
@@ -923,10 +925,10 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
       fillPx(ctx, tx + px, groundY + px * 4, tileW - px * 2, px, "#7d8c86");
       fillPx(ctx, tx + px * 3, groundY + px * 11, tileW - px * 3, px * 5, "#46524e");
     }
-    ctx.fillStyle = "#a3e3b4";
-    for (let i = 0;i < 10; i++) {
-      const lx = wrapMod(i * 67 - timeSec * (24 - slowClamped * 16) - scrollX * 0.4, w + 24) - 12;
-      const ly = wrapMod(i * 41 + timeSec * (12 - slowClamped * 8) + Math.sin(timeSec * 2 + i) * 10, groundY);
+    ctx.fillStyle = "rgba(163, 227, 180, 0.72)";
+    for (let i = 0;i < 4; i++) {
+      const lx = wrapMod(i * 97 - timeSec * (9 - slowClamped * 6) - scrollX * 0.28, w + 24) - 12;
+      const ly = wrapMod(i * 53 + timeSec * (5 - slowClamped * 3) + Math.sin(timeSec * 0.8 + i) * 4, groundY);
       ctx.fillRect(Math.round(lx), Math.round(ly), px * 2, px);
     }
   } else if (biome === "mountain_shrine") {
@@ -943,10 +945,10 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
     fillPx(ctx, sunX - px * 11, sunY - px * 11, px * 22, px * 22, "rgba(255, 210, 110, 0.22)");
     fillPx(ctx, sunX - px * 7, sunY - px * 7, px * 14, px * 14, "#ffe285");
     ctx.fillStyle = "#fff5cc";
-    for (let i = 0;i < 14; i++) {
+    for (let i = 0;i < 10; i++) {
       const sx = (i * 53 + 17) % w;
       const sy = (i * 29 + 8) % Math.round(groundY * 0.34);
-      if (Math.sin(timeSec * 3 + i) > -0.2) {
+      if (Math.sin(timeSec * 0.8 + i) > -0.5) {
         ctx.fillRect(sx, sy, px, px);
       }
     }
@@ -981,10 +983,10 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
       fillPx(ctx, cx + px, groundY + px * 4, cobbleStep - px * 2, px, "#867894");
       fillPx(ctx, cx + px * 4, groundY + px * 10, cobbleStep - px * 2, px * 4, "#473d52");
     }
-    for (let i = 0;i < 12; i++) {
-      const sx = wrapMod(i * 59 - timeSec * (28 - slowClamped * 18) - scrollX * 0.45, w + 20) - 10;
-      const sy = wrapMod(i * 37 + timeSec * (16 - slowClamped * 10) + Math.sin(timeSec * 2.4 + i) * 8, groundY);
-      ctx.fillStyle = i % 2 === 0 ? "#ffb8cf" : "#ffe3ed";
+    for (let i = 0;i < 5; i++) {
+      const sx = wrapMod(i * 79 - timeSec * (11 - slowClamped * 7) - scrollX * 0.3, w + 20) - 10;
+      const sy = wrapMod(i * 47 + timeSec * (6 - slowClamped * 4) + Math.sin(timeSec * 0.9 + i) * 4, groundY);
+      ctx.fillStyle = i % 2 === 0 ? "rgba(255, 184, 207, 0.78)" : "rgba(255, 227, 237, 0.78)";
       ctx.fillRect(Math.round(sx), Math.round(sy), px * 2, px);
     }
   } else if (biome === "castle_town") {
@@ -996,11 +998,11 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
       if (i > 0)
         drawDitherBand(ctx, w, by - px, px, skyBands[i], 1);
     }
-    for (let i = 0;i < 26; i++) {
+    for (let i = 0;i < 20; i++) {
       const sx = (i * 71 + 13) % w;
       const sy = (i * 37 + 9) % Math.round(groundY * 0.56);
-      const twinkle = Math.sin(timeSec * 2.8 + i * 1.7);
-      ctx.fillStyle = twinkle > 0.35 ? "#fff8cc" : "#8da9e6";
+      const twinkle = Math.sin(timeSec * 0.9 + i * 1.7);
+      ctx.fillStyle = twinkle > 0.2 ? "#fff8cc" : "#8da9e6";
       ctx.fillRect(sx, sy, px, px);
     }
     const moonX = Math.round(w * 0.76);
@@ -1033,10 +1035,13 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
       fillPx(ctx, cx + px * 2, groundY - px * 33, px * 2, px * 2, "#f5c842");
     }
     const houseStep = px * 28;
-    const houseOff = wrapMod(scrollX * 0.48, houseStep);
+    const houseScroll = scrollX * 0.48;
+    const houseBaseIdx = Math.floor(houseScroll / houseStep);
+    const houseOff = wrapMod(houseScroll, houseStep);
     for (let i = -1;i < Math.ceil(w / houseStep) + 2; i++) {
       const hx = Math.round(i * houseStep - houseOff);
-      const houseH = px * (16 + (i + 10) % 2 * 4);
+      const houseSeed = wrapMod(houseBaseIdx + i, 2);
+      const houseH = px * (16 + houseSeed * 4);
       const roofY = groundY - houseH;
       fillPx(ctx, hx + px * 2, roofY + px * 4, houseStep - px * 4, houseH - px * 4, "#211c2e");
       fillPx(ctx, hx, roofY + px * 2, houseStep, px * 3, "#13101f");
@@ -1044,10 +1049,9 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
       fillPx(ctx, hx + px * 5, groundY - px * 9, px * 7, px * 6, "#f5b84c");
       fillPx(ctx, hx + px * 8, groundY - px * 9, px, px * 6, "#3b251c");
       fillPx(ctx, hx + px * 5, groundY - px * 6, px * 7, px, "#3b251c");
-      const sway = Math.round(Math.sin(timeSec * 3 + i) * px * 0.5);
-      fillPx(ctx, hx + houseStep - px * 8 + sway, roofY + px * 5, px * 3, px * 4, "#e33245");
-      fillPx(ctx, hx + houseStep - px * 7 + sway, roofY + px * 6, px, px * 2, "#ffe180");
-      fillPx(ctx, hx + houseStep - px * 10 + sway, roofY + px * 4, px * 7, px * 6, "rgba(255, 160, 72, 0.16)");
+      fillPx(ctx, hx + houseStep - px * 8, roofY + px * 5, px * 3, px * 4, "#e33245");
+      fillPx(ctx, hx + houseStep - px * 7, roofY + px * 6, px, px * 2, "#ffe180");
+      fillPx(ctx, hx + houseStep - px * 10, roofY + px * 4, px * 7, px * 6, "rgba(255, 160, 72, 0.14)");
     }
     fillPx(ctx, 0, groundY, w, h - groundY, "#2e1d18");
     fillPx(ctx, 0, groundY - px * 4, w, px, "#b82534");
@@ -1068,9 +1072,9 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
       fillPx(ctx, pxPos, groundY + px * 2, plankStep - px, px, "#7d503a");
     }
     fillPx(ctx, 0, groundY + px * 11, w, h - (groundY + px * 11), "#111b36");
-    for (let i = 0;i < 10; i++) {
-      const wx = wrapMod(i * 49 - scrollX * 0.8 + Math.sin(timeSec * 2 + i) * 6, w);
-      fillPx(ctx, wx, groundY + px * 13 + i % 3 * px * 2, px * 5, px, "rgba(255, 206, 98, 0.35)");
+    for (let i = 0;i < 6; i++) {
+      const wx = wrapMod(i * 64 - scrollX * 0.65 + Math.sin(timeSec * 0.7 + i) * 3, w);
+      fillPx(ctx, wx, groundY + px * 13 + i % 3 * px * 2, px * 5, px, "rgba(255, 206, 98, 0.28)");
     }
   } else {
     const skyBands = ["#1a0912", "#3d0f1e", "#751824", "#b82c25", "#e36324", "#f7b245"];
@@ -1119,10 +1123,10 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
       fillPx(ctx, sx + px, groundY + px * 4, stoneStep - px * 2, px, "#59424d");
       fillPx(ctx, sx + px * 4, groundY + px * 11, stoneStep - px * 3, px * 5, "#291d24");
     }
-    for (let i = 0;i < 16; i++) {
-      const ex = wrapMod(i * 53 - scrollX * 0.5 + Math.sin(timeSec * 3 + i) * 12, w);
-      const ey = wrapMod(groundY - (timeSec * (26 - slowClamped * 18) + i * 31) % (groundY + 12), groundY + 12);
-      ctx.fillStyle = i % 3 === 0 ? "#fff2a6" : i % 2 === 0 ? "#ff9138" : "#ff4438";
+    for (let i = 0;i < 6; i++) {
+      const ex = wrapMod(i * 71 - scrollX * 0.35 + Math.sin(timeSec * 0.9 + i) * 5, w);
+      const ey = wrapMod(groundY - (timeSec * (11 - slowClamped * 7) + i * 47) % (groundY + 12), groundY + 12);
+      ctx.fillStyle = i % 3 === 0 ? "rgba(255, 242, 166, 0.78)" : i % 2 === 0 ? "rgba(255, 145, 56, 0.72)" : "rgba(255, 68, 56, 0.68)";
       ctx.fillRect(Math.round(ex), Math.round(ey), px, px);
     }
   }
@@ -1146,11 +1150,9 @@ export function drawParallaxBiome(ctx, width, height, biome, scrollX, timeSec, s
 }
 const PREVIEW_CYCLE_POSES = [
   "idle",
-  "walk1",
-  "walk2",
-  "ready",
-  "slash",
-  "victory"
+  "idle",
+  "idle",
+  "ready"
 ];
 export function renderSkinPreviewCanvas(canvas, skin, animFrame) {
   const ctx = canvas.getContext("2d");

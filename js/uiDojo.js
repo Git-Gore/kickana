@@ -6,6 +6,7 @@ import {
   getNextUnlockableChars,
 } from './curriculum.js';
 import { audioEngine } from './audio.js';
+import { iconBack, iconSoundOff, iconSoundOn } from './icons.js';
 import {
   MAX_LEITNER_BOX,
   buildReviewSession,
@@ -63,7 +64,7 @@ export function mountDojoScreen(container, props) {
   audioEngine.startBgm('dojo');
 
   const root = document.createElement('div');
-  root.className = 'kickana-screen dojo-screen';
+  root.className = 'kickana-screen dojo-screen screen-fade-in';
   container.appendChild(root);
 
   function flashHeroPose(pose) {
@@ -515,13 +516,15 @@ export function mountDojoScreen(container, props) {
 
     root.innerHTML = `
       <header class="dojo-topbar pixel-panel">
-        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="back">◀ MAP</button>
+        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="back">
+          ${iconBack(15)}<span>MENU</span>
+        </button>
         <div class="dojo-title-wrap">
           <span class="font-pixel dojo-title">TRAINING DOJO</span>
           <span class="font-dot-jp dojo-jp">道場</span>
         </div>
-        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="mute">
-          ${progress.audioMuted ? '🔇' : '🔊'}
+        <button type="button" class="pixel-btn pixel-btn--icon pixel-btn--ghost" data-action="mute" aria-label="${progress.audioMuted ? 'Unmute audio' : 'Mute audio'}">
+          ${progress.audioMuted ? iconSoundOff(20) : iconSoundOn(20)}
         </button>
       </header>
 
@@ -532,13 +535,13 @@ export function mountDojoScreen(container, props) {
       <nav class="dojo-tabs">
         <button type="button" class="dojo-tab ${
           activeTab === 'unlock' ? 'dojo-tab--active' : ''
-        }" data-tab="unlock">✦ UNLOCK</button>
+        }" data-tab="unlock">UNLOCK</button>
         <button type="button" class="dojo-tab ${
           activeTab === 'review' ? 'dojo-tab--active' : ''
-        }" data-tab="review">⚔ REVIEW (${summary.dueCount})</button>
+        }" data-tab="review">REVIEW (${summary.dueCount})</button>
         <button type="button" class="dojo-tab ${
           activeTab === 'archive' ? 'dojo-tab--active' : ''
-        }" data-tab="archive">📜 SCROLLS</button>
+        }" data-tab="archive">SCROLLS</button>
       </nav>
 
       <section class="dojo-body">

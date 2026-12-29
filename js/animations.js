@@ -619,15 +619,15 @@ function drawAdaptiveEncounterGlyph(ctx, glyph, kind, centerX, centerY, boxW, bo
   }
   const footerText = subLabel || badgeLabel;
   if (footerText && !overrideColor) {
-    const subSize = Math.max(8, Math.round(boxH * 0.11));
-    ctx.font = `700 ${subSize}px "Press Start 2P", "DotGothic16", monospace`;
-    ctx.fillStyle = isBoss ? "#f7ca3e" : "#7a3b26";
-    const maxFooterW = maxTextW + 4;
-    let displayFooter = footerText;
-    if (ctx.measureText(displayFooter).width > maxFooterW && displayFooter.length > 12) {
-      displayFooter = `${displayFooter.slice(0, 11)}…`;
+    const maxFooterW = Math.max(24, boxW - 18);
+    let subSize = clamp(Math.round(boxH * 0.125), 9, 12);
+    ctx.font = `800 ${subSize}px "Noto Sans JP", system-ui, sans-serif`;
+    while (subSize > 8 && ctx.measureText(footerText).width > maxFooterW) {
+      subSize -= 1;
+      ctx.font = `800 ${subSize}px "Noto Sans JP", system-ui, sans-serif`;
     }
-    ctx.fillText(displayFooter, Math.round(centerX), Math.round(centerY + boxH * 0.36));
+    ctx.fillStyle = isBoss ? "#f7ca3e" : "#7a3b26";
+    ctx.fillText(footerText, Math.round(centerX), Math.round(centerY + boxH * 0.35), maxFooterW);
   }
   ctx.restore();
 }
