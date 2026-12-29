@@ -1,6 +1,7 @@
 import { drawPlayerCharacter } from './sprites.js';
 import { CHARACTER_MAP, MINI_BOSS_MAP, STAGE_BOSS_MAP, WORLDS } from './curriculum.js';
 import { audioEngine } from './audio.js';
+import { iconBack, iconLock, iconSword, iconTimer } from './icons.js';
 import { isLevelUnlocked } from './questEngine.js';
 import { DEFAULT_TIMER_CONFIG } from './constants.js';
 
@@ -284,7 +285,7 @@ export function mountZoneMap(container, props) {
               data-action="cycle-timer"
               title="Tap to adjust base timer"
             >
-              ⏱ ${progress.standardTimerSec}s
+              ${iconTimer(15)}<span>${progress.standardTimerSec}s</span>
             </button>
           </div>
           <div class="zone-hud-meta">
@@ -299,9 +300,9 @@ export function mountZoneMap(container, props) {
             </span>
             ${
               miniBoss
-                ? `<span class="zone-boss-tag">📜 ${esc(miniBoss.word)}</span>`
+                ? `<span class="zone-boss-tag">MINI-BOSS: ${esc(miniBoss.word)}</span>`
                 : stageBoss
-                  ? `<span class="zone-boss-tag zone-boss-tag--boss">👹 ${esc(stageBoss.bossName)}</span>`
+                  ? `<span class="zone-boss-tag zone-boss-tag--boss">BOSS: ${esc(stageBoss.bossName)}</span>`
                   : ''
             }
           </div>
@@ -324,15 +325,11 @@ export function mountZoneMap(container, props) {
                 const cleared = completedSet.has(lvl.id);
                 const leftPct = ((coord.x / CANVAS_W) * 100).toFixed(2);
                 const topPct = ((coord.y / CANVAS_H) * 100).toFixed(2);
-                const badgeIcon = lvl.stageBossId
-                  ? '👹'
-                  : lvl.miniBossId
-                    ? '📜'
-                    : cleared
-                      ? '★'
-                      : unlocked
-                        ? '⚔'
-                        : '🔒';
+                const labelText = cleared
+                  ? `★ ${lvl.worldIndex}-${lvl.levelNumber}`
+                  : unlocked
+                    ? `${lvl.worldIndex}-${lvl.levelNumber}`
+                    : `${iconLock(12)} ${lvl.worldIndex}-${lvl.levelNumber}`;
                 return `
                   <button
                     type="button"
@@ -344,7 +341,7 @@ export function mountZoneMap(container, props) {
                     aria-label="Stage ${lvl.worldIndex}-${lvl.levelNumber}: ${esc(lvl.name)}"
                   >
                     <span class="zone-stage-pill font-pixel">
-                      ${badgeIcon} ${lvl.worldIndex}-${lvl.levelNumber}
+                      ${labelText}
                     </span>
                   </button>
                 `;
@@ -361,7 +358,7 @@ export function mountZoneMap(container, props) {
           class="pixel-btn pixel-btn--ghost zone-bar-btn"
           data-action="back-japan"
         >
-          ◀ ZONES
+          ${iconBack(16)}<span>ZONES</span>
         </button>
         <button
           type="button"
@@ -369,7 +366,7 @@ export function mountZoneMap(container, props) {
           data-action="play-stage"
           ${!isUnlocked ? 'disabled' : ''}
         >
-          ${isUnlocked ? `⚔ PLAY ${level.worldIndex}-${level.levelNumber}` : '🔒 LOCKED'}
+          ${isUnlocked ? `${iconSword(18)}<span>PLAY ${level.worldIndex}-${level.levelNumber}</span>` : `${iconLock(15)}<span>LOCKED</span>`}
         </button>
       </footer>
     `;

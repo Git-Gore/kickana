@@ -1,6 +1,7 @@
 import { drawPlayerCharacter } from './sprites.js';
 import { WORLDS } from './curriculum.js';
 import { audioEngine } from './audio.js';
+import { iconBack, iconLock, iconNext } from './icons.js';
 import { isLevelUnlocked } from './questEngine.js';
 
 const MAP_W = 360;
@@ -265,7 +266,7 @@ export function mountJapanOverworld(container, props) {
           class="pixel-btn pixel-btn--ghost overworld-footer-btn"
           data-action="back-menu"
         >
-          ◀ MENU
+          ${iconBack(16)}<span>MENU</span>
         </button>
         <button
           type="button"
@@ -273,7 +274,7 @@ export function mountJapanOverworld(container, props) {
           data-action="select-zone"
           ${!isUnlocked ? 'disabled' : ''}
         >
-          ${isUnlocked ? 'SELECT ZONE ▶' : '🔒 ZONE LOCKED'}
+          ${isUnlocked ? `<span>SELECT ZONE</span>${iconNext(16)}` : `${iconLock(15)}<span>LOCKED</span>`}
         </button>
       </footer>
     `;

@@ -20,6 +20,11 @@ import {
   submitAnswer,
   tickCombatTimer,
 } from './questEngine.js';
+import {
+  iconBack,
+  iconSoundOff,
+  iconSoundOn,
+} from './icons.js';
 import { BASE_MAX_HEARTS } from './constants.js';
 
 const VIRTUAL_W = 360;
@@ -76,13 +81,15 @@ export function mountQuestScreen(container, props) {
   root.innerHTML = `
     <header class="quest-hud-top pixel-panel">
       <div class="quest-hud-row">
-        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="retreat">◀ ZONE</button>
+        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="retreat">
+          ${iconBack(15)}<span>ZONE</span>
+        </button>
         <div class="quest-hud-title">
           <span class="quest-level-code">W${level.worldIndex}-${level.levelNumber}</span>
           <span class="quest-level-name">${esc(level.name)}</span>
         </div>
-        <button type="button" class="pixel-btn pixel-btn--sm pixel-btn--ghost" data-action="mute">
-          ${progress.audioMuted ? '🔇' : '🔊'}
+        <button type="button" class="pixel-btn pixel-btn--icon pixel-btn--ghost" data-action="mute" aria-label="${progress.audioMuted ? 'Unmute audio' : 'Mute audio'}">
+          ${progress.audioMuted ? iconSoundOff(20) : iconSoundOn(20)}
         </button>
       </div>
 
@@ -108,7 +115,9 @@ export function mountQuestScreen(container, props) {
 
     <section class="quest-stage-frame pixel-panel">
       <canvas width="${VIRTUAL_W}" height="${VIRTUAL_H}" class="quest-canvas pixel-canvas" data-quest-canvas></canvas>
-      <button type="button" class="replay-audio-btn" data-action="replay" style="display:none">🔊 HEAR</button>
+      <button type="button" class="replay-audio-btn" data-action="replay" style="display:none">
+        ${iconSoundOn(16)}<span>HEAR</span>
+      </button>
       <div class="quest-overlay" data-overlay style="display:none"></div>
     </section>
 
@@ -208,7 +217,7 @@ export function mountQuestScreen(container, props) {
 
     replayBtn.style.display =
       enc && (runState.phase === 'combat' || runState.phase === 'slowmo_entry')
-        ? 'inline-block'
+        ? 'inline-flex'
         : 'none';
 
     // Prompt strip
@@ -433,7 +442,7 @@ export function mountQuestScreen(container, props) {
       onRetreatToMap();
     } else if (action === 'mute') {
       onToggleMute();
-      muteBtn.textContent = audioEngine.isMuted() ? '🔇' : '🔊';
+      muteBtn.innerHTML = audioEngine.isMuted() ? iconSoundOff(20) : iconSoundOn(20);
     } else if (action === 'replay') {
       if (runState.activeEncounter) {
         audioEngine.speakJapanese(runState.activeEncounter.speechText, {

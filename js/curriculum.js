@@ -16,7 +16,7 @@ export const CHARACTERS = [
     strokeHint: "Horizontal bar, gently curved vertical stem, then a wide sweeping loop.",
     speechText: "あ",
     worldIndex: 1,
-    group: "Vowels (A-Row)"
+    group: "A-Row"
   },
   {
     id: "h-i",
@@ -28,7 +28,7 @@ export const CHARACTERS = [
     strokeHint: "Left downward curve with a subtle upward hook; shorter curved stroke on the right.",
     speechText: "い",
     worldIndex: 1,
-    group: "Vowels (A-Row)"
+    group: "A-Row"
   },
   {
     id: "h-u",
@@ -40,7 +40,7 @@ export const CHARACTERS = [
     strokeHint: "Small diagonal flick on top, followed by a smooth ear-shaped curve sweeping down-left.",
     speechText: "う",
     worldIndex: 1,
-    group: "Vowels (A-Row)"
+    group: "A-Row"
   },
   {
     id: "h-e",
@@ -52,7 +52,7 @@ export const CHARACTERS = [
     strokeHint: "Short top dash, then a single flowing Z-wave curling back up at the end.",
     speechText: "え",
     worldIndex: 1,
-    group: "Vowels (A-Row)"
+    group: "A-Row"
   },
   {
     id: "h-o",
@@ -64,7 +64,7 @@ export const CHARACTERS = [
     strokeHint: "Short horizontal bar, vertical stem looping around into an arc, plus a dot on the upper right.",
     speechText: "お",
     worldIndex: 1,
-    group: "Vowels (A-Row)"
+    group: "A-Row"
   },
   {
     id: "h-ka",
@@ -376,7 +376,7 @@ export const CHARACTERS = [
     strokeHint: "Two parallel horizontal bars pierced by a vertical line curving into a flat bottom loop.",
     speechText: "ま",
     worldIndex: 2,
-    group: "M / Y / R Highlights"
+    group: "M · Y · R"
   },
   {
     id: "h-mi",
@@ -388,7 +388,7 @@ export const CHARACTERS = [
     strokeHint: 'Flowing "2" shape looping down-right, crossed on the right by a clean downward curve.',
     speechText: "み",
     worldIndex: 2,
-    group: "M / Y / R Highlights"
+    group: "M · Y · R"
   },
   {
     id: "h-mu",
@@ -400,7 +400,7 @@ export const CHARACTERS = [
     strokeHint: "Short top bar, vertical stem with a tight loop sweeping right and up, plus an upper-right dot.",
     speechText: "む",
     worldIndex: 2,
-    group: "M / Y / R Highlights"
+    group: "M · Y · R"
   },
   {
     id: "h-ya",
@@ -412,7 +412,7 @@ export const CHARACTERS = [
     strokeHint: "Sweeping arch across the top, tiny upper-right tick, and a long slanted leg down the left.",
     speechText: "や",
     worldIndex: 2,
-    group: "M / Y / R Highlights"
+    group: "M · Y · R"
   },
   {
     id: "h-ro",
@@ -424,7 +424,7 @@ export const CHARACTERS = [
     strokeHint: "Short top bar, diagonal slant down-left, then a broad open C-curve with no closing loop.",
     speechText: "ろ",
     worldIndex: 2,
-    group: "M / Y / R Highlights"
+    group: "M · Y · R"
   },
   {
     id: "k-a",
@@ -436,7 +436,7 @@ export const CHARACTERS = [
     strokeHint: "Horizontal top bar hooking back left, paired with a curved vertical handle sweeping down-left.",
     speechText: "ア",
     worldIndex: 3,
-    group: "Katakana Vowels"
+    group: "Kata A-Row"
   },
   {
     id: "k-i",
@@ -448,7 +448,7 @@ export const CHARACTERS = [
     strokeHint: "Crisp diagonal stroke sweeping down-left, with a straight vertical leg dropping from its center.",
     speechText: "イ",
     worldIndex: 3,
-    group: "Katakana Vowels"
+    group: "Kata A-Row"
   },
   {
     id: "k-u",
@@ -460,7 +460,7 @@ export const CHARACTERS = [
     strokeHint: "Short top tick, short left vertical post, then a sharp right corner sweeping down-left.",
     speechText: "ウ",
     worldIndex: 3,
-    group: "Katakana Vowels"
+    group: "Kata A-Row"
   },
   {
     id: "k-e",
@@ -472,7 +472,7 @@ export const CHARACTERS = [
     strokeHint: "Short top horizontal bar, centered vertical pillar, and a wider bottom base bar.",
     speechText: "エ",
     worldIndex: 3,
-    group: "Katakana Vowels"
+    group: "Kata A-Row"
   },
   {
     id: "k-o",
@@ -484,7 +484,7 @@ export const CHARACTERS = [
     strokeHint: "Horizontal bar, vertical stem with a subtle bottom hook, and a crisp diagonal kick down-left.",
     speechText: "オ",
     worldIndex: 3,
-    group: "Katakana Vowels"
+    group: "Kata A-Row"
   },
   {
     id: "k-ka",
@@ -496,7 +496,7 @@ export const CHARACTERS = [
     strokeHint: "Horizontal top bar turning sharply into a hooked vertical, sliced through by a sweeping diagonal.",
     speechText: "カ",
     worldIndex: 3,
-    group: "Katakana K-Row"
+    group: "Kata K-Row"
   },
   {
     id: "k-ki",
@@ -508,7 +508,7 @@ export const CHARACTERS = [
     strokeHint: "Two slightly tilted parallel bars pierced cleanly by one crisp angled vertical spine.",
     speechText: "キ",
     worldIndex: 3,
-    group: "Katakana K-Row"
+    group: "Kata K-Row"
   },
   {
     id: "k-ku",
@@ -520,7 +520,7 @@ export const CHARACTERS = [
     strokeHint: "Short diagonal tick on the left, then a top bar sweeping smoothly down-left in an arc.",
     speechText: "ク",
     worldIndex: 3,
-    group: "Katakana K-Row"
+    group: "Kata K-Row"
   },
   {
     id: "k-ke",
@@ -532,7 +532,7 @@ export const CHARACTERS = [
     strokeHint: "Short downward slant on the left, horizontal bar extending right, and a curved leg dropping down-left.",
     speechText: "ケ",
     worldIndex: 3,
-    group: "Katakana K-Row"
+    group: "Kata K-Row"
   },
   {
     id: "k-ko",
@@ -544,7 +544,7 @@ export const CHARACTERS = [
     strokeHint: "Top horizontal turning straight down at 90 degrees, closed at the bottom by a matching line.",
     speechText: "コ",
     worldIndex: 3,
-    group: "Katakana K-Row"
+    group: "Kata K-Row"
   },
   {
     id: "kj-yama",
@@ -622,7 +622,7 @@ export const CHARACTERS = [
     strokeHint: "Tall upright rectangle divided cleanly across the middle by a horizontal sunbeam.",
     speechText: "にち",
     worldIndex: 4,
-    group: "Life & Cosmos Kanji"
+    group: "Life Kanji"
   },
   {
     id: "kj-tsuki",
@@ -635,7 +635,7 @@ export const CHARACTERS = [
     strokeHint: "Curved left edge, hooked right vertical edge, and two short interior horizontal bars.",
     speechText: "つき",
     worldIndex: 4,
-    group: "Life & Cosmos Kanji"
+    group: "Life Kanji"
   },
   {
     id: "kj-hito",
@@ -648,7 +648,7 @@ export const CHARACTERS = [
     strokeHint: "Sweeping left leg curving down-left, braced midway by a balanced diagonal leg stepping right.",
     speechText: "ひと",
     worldIndex: 4,
-    group: "Life & Cosmos Kanji"
+    group: "Life Kanji"
   },
   {
     id: "kj-kuchi",
@@ -661,7 +661,7 @@ export const CHARACTERS = [
     strokeHint: "Left wall, top-and-right corner in one stroke, then close the bottom line.",
     speechText: "くち",
     worldIndex: 4,
-    group: "Life & Cosmos Kanji"
+    group: "Life Kanji"
   },
   {
     id: "kj-kokoro",
@@ -674,7 +674,7 @@ export const CHARACTERS = [
     strokeHint: "Left pulse dot, sweeping curved bowl with an upward hook, and two sparks resting above.",
     speechText: "こころ",
     worldIndex: 4,
-    group: "Life & Cosmos Kanji"
+    group: "Life Kanji"
   }
 ];
 export const CHARACTER_MAP = Object.fromEntries(CHARACTERS.map((char) => [char.id, char]));

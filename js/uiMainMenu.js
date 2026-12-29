@@ -4,6 +4,13 @@ import {
   renderHeartCanvas,
 } from './sprites.js';
 import { audioEngine } from './audio.js';
+import {
+  iconSave,
+  iconSoundOff,
+  iconSoundOn,
+  iconSword,
+  iconTorii,
+} from './icons.js';
 import { BASE_MAX_HEARTS } from './constants.js';
 
 function esc(str) {
@@ -51,11 +58,11 @@ export function mountMainMenu(container, props) {
             <span class="xp-badge font-pixel">${progress.totalXp} XP</span>
             <button
               type="button"
-              class="pixel-btn pixel-btn--sm pixel-btn--ghost"
+              class="pixel-btn pixel-btn--icon pixel-btn--ghost"
               data-action="mute"
               aria-label="${progress.audioMuted ? 'Unmute audio' : 'Mute audio'}"
             >
-              ${progress.audioMuted ? '🔇' : '🔊'}
+              ${progress.audioMuted ? iconSoundOff(20) : iconSoundOn(20)}
             </button>
           </div>
         </div>
@@ -85,7 +92,7 @@ export function mountMainMenu(container, props) {
             }"
             data-skin="samurai"
           >
-            ⚔ SAMURAI
+            SAMURAI
           </button>
           <button
             type="button"
@@ -94,7 +101,7 @@ export function mountMainMenu(container, props) {
             }"
             data-skin="ninja"
           >
-            ✦ NINJA
+            NINJA
           </button>
         </div>
 
@@ -112,7 +119,7 @@ export function mountMainMenu(container, props) {
           class="pixel-btn pixel-btn--primary menu-main-btn"
           data-action="quest"
         >
-          <span class="menu-btn-icon">⚔</span>
+          ${iconSword(22)}
           <span class="menu-btn-text">QUEST</span>
         </button>
 
@@ -121,7 +128,7 @@ export function mountMainMenu(container, props) {
           class="pixel-btn pixel-btn--gold menu-main-btn"
           data-action="train"
         >
-          <span class="menu-btn-icon">⛩</span>
+          ${iconTorii(22)}
           <span class="menu-btn-text">TRAIN</span>
           ${
             dueReviewCount > 0
@@ -135,7 +142,7 @@ export function mountMainMenu(container, props) {
           class="pixel-btn pixel-btn--ghost menu-main-btn"
           data-action="save"
         >
-          <span class="menu-btn-icon">💾</span>
+          ${iconSave(22)}
           <span class="menu-btn-text">SAVE / LOAD</span>
         </button>
       </section>
